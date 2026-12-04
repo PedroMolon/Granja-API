@@ -8,6 +8,7 @@ Cada item é uma branch e uma PR. Marque `[x]` quando for mergeado. A ordem pode
 - [x] `chore/config-local`: .env.example e remoção do baseline-on-migrate
 - [ ] Regra da `main` no GitHub: exigir PR e CI verde (configuração, sem código)
 - [x] `fix/datasource-defaults`: dispensado, o CI passou sem ele
+- [x] `chore/open-in-view-false`: desativa o open-in-view do JPA
 
 ## Banco e entidades (migrations em partes)
 - [x] `feat/modelo-empresa-standard-metrica`: V1 com `tb_empresa`, `tb_standard`, `tb_metrica` (colunas opcionais de energia e consumo) + entidades, repositories e testes
