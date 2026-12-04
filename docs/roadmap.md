@@ -3,8 +3,9 @@
 Cada item é uma branch e uma PR. Marque `[x]` quando for mergeado. A ordem pode mudar, mas cada PR continua com um assunto só.
 
 ## Base
-- [ ] `docs/claude-md-e-design`: `CLAUDE.md`, design, roadmap e CSV de exemplo (esta PR)
-- [ ] `chore/ci`: workflow do GitHub Actions (Java 21, cache do Maven, `./mvnw -B verify`)
+- [x] `docs/claude-md-e-design`: `CLAUDE.md`, design, roadmap e CSV de exemplo (esta PR)
+- [x] `chore/ci`: workflow do GitHub Actions (Java 21, cache do Maven, `./mvnw -B verify`)
+- [x] `chore/config-local`: .env.example e remoção do baseline-on-migrate
 - [ ] Regra da `main` no GitHub: exigir PR e CI verde (configuração, sem código)
 - [ ] `fix/datasource-defaults`: só se o CI falhar por `${DB_NAME}` sem valor padrão; incluir `.env.example`
 
