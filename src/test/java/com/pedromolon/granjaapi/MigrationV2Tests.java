@@ -24,16 +24,6 @@ class MigrationV2Tests {
     private JdbcTemplate jdbc;
 
     @Test
-    void criaAsTabelasAteAV2() {
-        var tabelas = jdbc.queryForList("""
-                SELECT table_name FROM information_schema.tables
-                WHERE table_schema = 'public' AND table_name LIKE 'tb\\_%'
-                """, String.class);
-
-        assertThat(tabelas).containsExactlyInAnyOrder("tb_empresa", "tb_standard", "tb_metrica", "tb_lote");
-    }
-
-    @Test
     void loteAceitaSomenteOsCamposObrigatorios() {
         jdbc.update("""
                 INSERT INTO tb_lote (standard_id, codigo, data_alojamento, quantidade_inicial)

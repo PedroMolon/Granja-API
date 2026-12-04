@@ -35,3 +35,4 @@ API de gestão avícola para uma granja de poedeiras. O MVP controla o crescimen
 - Testes com sufixo `Tests` (ou `Test`) para o `./mvnw test` pegá-los. Testcontainers usa a mesma imagem do compose (`postgres:16-alpine`).
 - Unidade de peso: gramas (`NUMERIC(8,2)`). Percentuais com 2 casas, `HALF_UP`.
 - Lotes nunca são apagados.
+- Cada PR de migration atualiza o `EsquemaTests` com a lista completa de tabelas.
