@@ -46,6 +46,8 @@ Java 21, Spring Boot, Postgres (Docker), Flyway, MapStruct, Testcontainers, CI n
 | `tb_pesagem` | lote_id, `data`, `peso_medio_g`, `tamanho_amostra` (nullable), observação |
 | `tb_mortalidade` | lote_id, `data`, `quantidade`, `motivo` (nullable) |
 
+O código do lote é único no sistema, sem diferenciar maiúsculas de minúsculas nem espaços nas pontas, e não pode ser vazio. `data_finalizacao` existe se, e somente se, o status é `FINALIZADO`.
+
 - Não existe tabela de "desempenho do lote": o resumo semanal é **calculado** (ver 6). *Minha escolha:* os registros são editáveis e o standard pode ser reimportado, então guardar o resultado geraria dados desatualizados.
 - `galpao` e `origem` são colunas opcionais no lote (itens em aberto; sem custo se ficarem vazias).
 - Guardar energia e consumo vazios no standard evita refatorar quando o consumo real entrar.
