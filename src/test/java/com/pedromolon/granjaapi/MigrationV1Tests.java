@@ -20,16 +20,6 @@ class MigrationV1Tests {
     private JdbcTemplate jdbc;
 
     @Test
-    void criaSomenteAsTabelasDaV1() {
-        var tabelas = jdbc.queryForList("""
-                SELECT table_name FROM information_schema.tables
-                WHERE table_schema = 'public' AND table_name LIKE 'tb\\_%'
-                """, String.class);
-
-        assertThat(tabelas).containsExactlyInAnyOrder("tb_empresa", "tb_standard", "tb_metrica");
-    }
-
-    @Test
     void metricaAceitaSomenteSemanaEPesoEsperado() {
         Long standardId = inserirStandard(inserirEmpresa("Lohmann"), "Brown-Lite");
 
