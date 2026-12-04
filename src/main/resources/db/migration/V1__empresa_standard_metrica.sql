@@ -25,5 +25,13 @@ CREATE TABLE tb_metrica (
     CONSTRAINT ck_metrica_faixa_completa
         CHECK ((peso_min_g IS NULL) = (peso_max_g IS NULL)),
     CONSTRAINT ck_metrica_esperado_na_faixa
-        CHECK (peso_min_g IS NULL OR (peso_min_g <= peso_esperado_g AND peso_esperado_g <= peso_max_g))
+        CHECK (peso_min_g IS NULL OR (peso_min_g <= peso_esperado_g AND peso_esperado_g <= peso_max_g)),
+    CONSTRAINT ck_metrica_peso_min_positivo
+        CHECK (peso_min_g > 0),
+    CONSTRAINT ck_metrica_energia_nao_negativa
+        CHECK (energia_kj_ave_dia >= 0),
+    CONSTRAINT ck_metrica_consumo_nao_negativo
+        CHECK (consumo_g_ave_dia >= 0),
+    CONSTRAINT ck_metrica_acumulado_nao_negativo
+        CHECK (consumo_acumulado_g >= 0)
 );
