@@ -24,6 +24,7 @@ API de gestão avícola para uma granja de poedeiras. O MVP controla o crescimen
 5. **Commits pequenos**, mensagem no formato `tipo: descrição curta` em português.
 6. **PR com descrição** nas seções: *O que mudou*, *Por quê*, *Como testar*, *Fora do escopo*.
 7. Parar e perguntar quando algo for ambíguo. Não inventar decisões de negócio: os itens em aberto estão na seção 9 do design.
+8. Cada PR marca o seu próprio item como concluído em `docs/roadmap.md`, na mesma PR.
 
 ## Convenções
 - Pacotes por funcionalidade sob `com.pedromolon.granjaapi`: `empresa`, `standard`, `lote`, `pesagem`, `mortalidade`.
