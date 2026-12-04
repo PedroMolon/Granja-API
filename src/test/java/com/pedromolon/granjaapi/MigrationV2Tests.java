@@ -57,11 +57,35 @@ class MigrationV2Tests {
     }
 
     @Test
-    void rejeitaCodigoDuplicado() {
+    void rejeitaCodigoDuplicadoIgnorandoMaiusculasEEspacosNasPontas() {
         Long standardId = inserirStandard();
         inserirLote(standardId, "L-001", 1000, "ATIVO", null);
 
-        assertViolacao(() -> inserirLote(standardId, "L-001", 500, "ATIVO", null), "tb_lote_codigo_key");
+        assertViolacao(() -> inserirLote(standardId, " l-001 ", 500, "ATIVO", null), "ux_lote_codigo");
+    }
+
+    @Test
+    void aceitaCodigosDiferentes() {
+        Long standardId = inserirStandard();
+
+        inserirLote(standardId, "L-001", 1000, "ATIVO", null);
+        inserirLote(standardId, "L-002", 1000, "ATIVO", null);
+
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM tb_lote", Integer.class)).isEqualTo(2);
+    }
+
+    @Test
+    void rejeitaCodigoVazio() {
+        Long standardId = inserirStandard();
+
+        assertViolacao(() -> inserirLote(standardId, "", 1000, "ATIVO", null), "ck_lote_codigo_nao_vazio");
+    }
+
+    @Test
+    void rejeitaCodigoSomenteComEspacos() {
+        Long standardId = inserirStandard();
+
+        assertViolacao(() -> inserirLote(standardId, "   ", 1000, "ATIVO", null), "ck_lote_codigo_nao_vazio");
     }
 
     @Test

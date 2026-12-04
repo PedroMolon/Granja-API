@@ -33,7 +33,7 @@ public class Lote {
     @JoinColumn(name = "standard_id", nullable = false)
     private Standard standard;
 
-    @Column(nullable = false, unique = true, length = 60)
+    @Column(nullable = false, length = 60)
     private String codigo;
 
     @Column(name = "data_alojamento", nullable = false)

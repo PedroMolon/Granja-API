@@ -65,6 +65,16 @@ class ModeloLotePersistenceTests {
         assertThat(relido.getDataFinalizacao()).isEqualTo(LocalDate.of(2027, 6, 30));
     }
 
+    @Test
+    void gravaEReleOCodigoComoFoiDigitado() {
+        var lote = novoLote();
+        lote.setCodigo(" l-001 ");
+
+        var relido = salvarEReler(lote);
+
+        assertThat(relido.getCodigo()).isEqualTo(" l-001 ");
+    }
+
     private Lote novoLote() {
         var empresa = new Empresa();
         empresa.setNome("Lohmann");
